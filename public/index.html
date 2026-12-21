@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12382a">
+<title>EcoSync - Field Data</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<section id="loginView" class="login hidden">
+  <div class="card">
+    <div class="brand" style="color:#12382a;font-size:22px"><img src="/icon.svg" width="34" alt=""> EcoSync</div>
+    <p class="muted">Offline-first field data collection for environmental researchers.</p>
+    <form id="loginForm">
+      <label for="lu">Username</label><input id="lu" autocomplete="username" required>
+      <label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required>
+      <div style="margin-top:14px"><button type="submit" style="width:100%">Log in</button></div>
+      <p id="loginErr" class="notice hidden"></p>
+    </form>
+    <div class="hint">Demo researchers: <b>ali / ali123</b>, <b>sara / sara123</b>, <b>hamza / hamza123</b><br>Log in once while online. After that the app works fully offline.</div>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="appView" class="hidden">
+  <header class="top">
+    <div class="brand"><img src="/icon.svg" width="28" alt=""> EcoSync <small>Researcher</small></div>
+    <div class="topr">
+      <span id="who"></span>
+      <span id="net" class="pill off">OFFLINE</span>
+      <span id="pendingPill" class="pill sync hidden"></span>
+      <button id="syncBtn" class="ghost small">Sync now</button>
+      <button id="logoutBtn" class="ghost small">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="row space">
+      <h2 style="margin-top:6px">My dashboard</h2>
+      <span class="muted" id="lastSync">Never synced</span>
+    </div>
+    <div class="grid cards" id="kpis"></div>
+
+    <div class="two" style="margin-top:12px">
+      <div class="card"><h3>My records by type</h3><div id="chartType"></div></div>
+      <div class="card"><h3>My records, last 7 days</h3><div id="chartDays"></div></div>
+    </div>
+
+    <div id="notices"></div>
+
+    <div class="row space" style="margin-top:8px">
+      <h2>Regional datasets</h2>
+      <div class="row">
+        <select id="mineFilter" style="width:auto"><option value="all">All researchers</option><option value="mine">Only my records</option></select>
+        <button id="newBtn">+ New record</button>
+      </div>
+    </div>
+    <div class="tabs" id="regionTabs"></div>
+    <div class="grid recs" id="recList" style="margin-top:12px"></div>
+    <p class="muted" id="emptyMsg"></p>
+  </main>
+</div>
+
+<!-- ============ RECORD EDITOR ============ -->
+<div id="modal" class="modal hidden">
+  <div class="dialog">
+    <div class="row space"><h3 id="mTitle" style="margin:0">New record</h3><button class="ghost small" id="mClose">Close</button></div>
+    <form id="recForm">
+      <div class="fgrid">
+        <div><label for="fType">Sample type</label><select id="fType"><option value="soil">Soil</option><option value="water">Water</option><option value="wildlife">Wildlife</option></select></div>
+        <div><label for="fRegion">Region</label><select id="fRegion"></select></div>
+        <div class="full"><label for="fSite">Site name</label><input id="fSite" maxlength="100" placeholder="e.g. Keti Bandar creek, point 4" required></div>
+        <div class="t-soil t-water"><label for="fPh">pH (0-14)</label><input id="fPh" type="number" step="0.01" min="0" max="14"></div>
+        <div class="t-soil t-water t-wildlife"><label for="fTemp">Temperature (&deg;C)</label><input id="fTemp" type="number" step="0.1" min="-50" max="80"></div>
+        <div class="t-soil"><label for="fMoist">Soil moisture (%)</label><input id="fMoist" type="number" step="0.1" min="0" max="100"></div>
+        <div class="t-water"><label for="fTurb">Turbidity (NTU)</label><input id="fTurb" type="number" step="0.1" min="0"></div>
+        <div class="t-wildlife"><label for="fSpecies">Species</label><input id="fSpecies" maxlength="100" placeholder="e.g. Indus river dolphin"></div>
+        <div class="t-wildlife"><label for="fCount">Count</label><input id="fCount" type="number" step="1" min="0"></div>
+        <div class="full"><label for="fNotes">Notes</label><textarea id="fNotes" maxlength="2000"></textarea></div>
+      </div>
+
+      <label>GPS location</label>
+      <div class="row">
+        <button type="button" class="ghost small" id="gpsBtn">Capture GPS</button>
+        <button type="button" class="ghost small" id="gpsDemo">Use demo GPS</button>
+        <span id="gpsTxt" class="muted">No location yet</span>
+      </div>
+      <label>GPS track log</label>
+      <div class="row">
+        <button type="button" class="ghost small" id="trackBtn">Start track</button>
+        <button type="button" class="ghost small" id="trackDemo">Simulate walk</button>
+        <span id="trackTxt" class="muted">0 points</span>
+      </div>
+
+      <label>Photos</label>
+      <div class="photos" id="mPhotos"></div>
+      <div class="row" style="margin-top:6px">
+        <input type="file" id="photoIn" accept="image/*" capture="environment" multiple style="width:auto">
+        <span class="muted">Compressed and stored on this device, uploaded when online</span>
+      </div>
+
+      <div id="obsBlock">
+        <label>Observations (each researcher's notes are kept)</label>
+        <div id="mObs"></div>
+        <div class="row"><input id="obsIn" placeholder="Add an observation" style="flex:1" maxlength="1000"><button type="button" class="ghost small" id="obsAdd">Add</button></div>
+      </div>
+      <p class="muted" id="mMeta"></p>
+      <div class="row space" style="margin-top:14px">
+        <button type="button" class="danger small" id="delBtn">Delete record</button>
+        <button type="submit">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script src="/merge.js"></script>
+<script src="/localdb.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

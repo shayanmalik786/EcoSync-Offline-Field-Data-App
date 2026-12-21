@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoSync - Admin Dashboard</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .chart { width: 100%; }
+  .legend { display: flex; gap: 14px; font-size: 12.5px; color: var(--mut); flex-wrap: wrap; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+  .three { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+  @media (max-width: 900px) { .three { grid-template-columns: 1fr; } }
+  td .v { font-weight: 700; }
+  .st-open { color: var(--bad); font-weight: 700; } .st-kept, .st-restored { color: var(--pri); font-weight: 700; }
+</style>
+</head>
+<body>
+<section id="loginView" class="login hidden">
+  <div class="card">
+    <div class="brand" style="color:#12382a;font-size:22px"><img src="/icon.svg" width="34" alt=""> EcoSync Admin</div>
+    <p class="muted">Central dashboard for the research team.</p>
+    <form id="loginForm">
+      <label for="lu">Username</label><input id="lu" value="admin" required>
+      <label for="lp">Password</label><input id="lp" type="password" required>
+      <div style="margin-top:14px"><button type="submit" style="width:100%">Log in</button></div>
+      <p id="loginErr" class="notice hidden"></p>
+    </form>
+    <div class="hint">Demo admin: <b>admin / admin123</b></div>
+  </div>
+</section>
+
+<div id="appView" class="hidden">
+  <header class="top">
+    <div class="brand"><img src="/icon.svg" width="28" alt=""> EcoSync <small>Admin Dashboard</small></div>
+    <div class="topr"><span id="updated" class="muted" style="color:#cfe"></span><span class="pill on">LIVE</span><button id="logoutBtn" class="ghost small">Log out</button></div>
+  </header>
+  <main>
+    <h2 style="margin-top:6px">Overview</h2>
+    <div class="grid cards" id="kpis"></div>
+
+    <div class="three" style="margin-top:12px">
+      <div class="card"><h3>New records per day (last 14 days)</h3><div id="cDays"></div></div>
+      <div class="card"><h3>Records by sample type</h3><div id="cType"></div></div>
+    </div>
+    <div class="three" style="margin-top:12px">
+      <div class="card"><h3>Sample locations</h3><div id="cMap"></div><div class="legend" id="mapLegend"></div></div>
+      <div class="card"><h3>Records by researcher</h3><div id="cUser"></div><h3 style="margin-top:16px">Sync activity per day</h3><div id="cSync"></div></div>
+    </div>
+
+    <h2>Regional datasets</h2>
+    <div class="card scroll"><table id="tRegions"></table></div>
+
+    <h2>Sync conflicts <span class="muted" id="confNote"></span></h2>
+    <div class="card scroll"><table id="tConf"></table></div>
+
+    <div class="two" style="margin-top:12px">
+      <div class="card scroll"><h3>Devices</h3><table id="tDev"></table></div>
+      <div class="card scroll"><h3>Recent syncs</h3><table id="tSync"></table></div>
+    </div>
+
+    <div class="row space"><h2>All records</h2><input id="search" placeholder="Search site, species, researcher..." style="max-width:300px"></div>
+    <div class="card scroll"><table id="tRecs"></table></div>
+  </main>
+</div>
+<div id="toasts"></div>
+<script src="/merge.js"></script>
+<script src="/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "name": "ecosync",
+  "version": "1.0.0",
+  "description": "Offline-first field data collection PWA with automatic sync and conflict-aware merging (HLC + field-level CRDT)",
+  "author": "Shayan Malik",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shayanmalik786/EcoSync-Offline-Field-Data-App.git"
+  },
+  "keywords": [
+    "offline-first",
+    "pwa",
+    "service-worker",
+    "indexeddb",
+    "sync",
+    "crdt",
+    "hybrid-logical-clock",
+    "nodejs"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "seed": "node scripts/seed.js",
+    "test": "node --test --test-concurrency=1 test/merge.test.js test/server.test.js",
+    "test:e2e": "node --test test/e2e.test.js"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^23.0.0"
+  }
+}
